@@ -97,7 +97,7 @@ button:focus-visible{outline:.25rem solid var(--y);outline-offset:.2rem}
 .adt{flex:1;display:flex;flex-direction:column;line-height:1.2;font-weight:700;gap:.1rem}
 .adk{font:800 1.2rem/1.1 "Baloo 2",sans-serif;color:#b4400a}
 .adt b{font:800 1.55rem/1.1 "Baloo 2",sans-serif;color:var(--bd)}
-.adig{font-size:.9rem;color:#5a4a1a}
+.adig{align-self:flex-start;display:inline-flex;align-items:center;gap:.35rem;margin-top:.25rem;font-weight:800;font-size:.95rem;color:#fff;background:#c13584;border-radius:2rem;padding:.3rem .8rem;text-decoration:none;min-height:2.2rem}.adig svg{width:1.1rem;height:1.1rem}.adig:focus-visible{outline:.25rem solid var(--bd);outline-offset:.15rem}
 .adc{flex:none;display:flex;flex-direction:column;align-items:center;gap:.3rem;font-weight:700}
 .adc b{font:800 1.5rem "Baloo 2",sans-serif;color:var(--bd);white-space:nowrap}
 .btn.wa{background:#25a244;box-shadow:0 .3rem 0 #187a31;text-decoration:none;display:inline-flex;align-items:center;font-size:1.05rem;padding:.45rem 1.2rem;min-height:2.75rem}
@@ -134,7 +134,7 @@ button:focus-visible{outline:.25rem solid var(--y);outline-offset:.2rem}
  .card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"q s" "b o" "f o";column-gap:1rem;padding:.8rem}
  .q{grid-area:q}.big{grid-area:b}.slots{grid-area:s}.opts{grid-area:o}.fb{grid-area:f}
  .fb svg{display:none}.opts{grid-auto-rows:minmax(3.2rem,1fr)}.slot{min-height:3.6rem}
- .res>svg{display:none}.ad{padding:.5rem .9rem}.ad img{width:3.2rem}.adig{display:none}
+ .res>svg{display:none}.ad{padding:.5rem .9rem}.ad img{width:3.2rem}.adig{min-height:1.9rem;padding:.15rem .7rem;font-size:.85rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -270,7 +270,7 @@ document.addEventListener('fullscreenchange',bindFs);document.addEventListener('
 const bindVoice=()=>{bindFs();const b=document.getElementById('vo');if(!b)return;const r=()=>{b.setAttribute('aria-pressed',voice);b.querySelector('span').textContent=voice?'Suara nyala':'Suara mati';b.style.opacity=voice?1:.6};r();b.onclick=()=>{voice=!voice;if(!voice)try{speechSynthesis.cancel()}catch(e){};r()}};
 
 const WA="https://wa.me/6285694317315?text="+encodeURIComponent("Assalamu'alaikum, saya ingin bertanya tentang pendaftaran siswa baru TAUD SaQu Zidna Ilma Tahun Pelajaran 2027/2028.");
-const AD=`<aside class="ad" aria-label="Iklan pendaftaran siswa baru TAUD SaQu Zidna Ilma"><img src="logo.png" alt="Logo PAUD KB TAUD SaQu Zidna Ilma"><div class="adt"><span class="adk">Telah dibuka pendaftaran siswa baru!</span><b>TAUD SaQu Zidna Ilma</b><span>Tahun Pelajaran 2027/2028</span><span class="adig">Instagram: @taudsaqu.zidnailma</span></div><div class="adc"><span>Hubungi</span><b>0856-9431-7315</b><a class="btn wa" href="${WA}" target="_blank" rel="noopener">Chat WhatsApp</a></div></aside>`;
+const AD=`<aside class="ad" aria-label="Iklan pendaftaran siswa baru TAUD SaQu Zidna Ilma"><img src="logo.png" alt="Logo PAUD KB TAUD SaQu Zidna Ilma"><div class="adt"><span class="adk">Telah dibuka pendaftaran siswa baru!</span><b>TAUD SaQu Zidna Ilma</b><span>Tahun Pelajaran 2027/2028</span><a class="adig" href="https://www.instagram.com/taudsaqu.zidnailma/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@taudsaqu.zidnailma</a></div><div class="adc"><span>Hubungi</span><b>0856-9431-7315</b><a class="btn wa" href="${WA}" target="_blank" rel="noopener">Chat WhatsApp</a></div></aside>`;
 function home(){
  const total=G.reduce((s,g)=>s+(stars[g.id]||0),0),done=G.every(g=>stars[g.id]);
  app.className='wrap homew';
