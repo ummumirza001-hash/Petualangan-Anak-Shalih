@@ -116,7 +116,7 @@ button:focus-visible{outline:.25rem solid var(--y);outline-offset:.2rem}
  .home{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);align-content:stretch;min-height:0}
  .left{min-height:0;overflow:auto}.hero svg{max-height:38vh;object-fit:contain}
  .opt.row{flex-direction:column;justify-content:center;text-align:center;font-size:1.35rem}.opt.row svg{width:clamp(4rem,18vh,9rem);height:clamp(4rem,18vh,9rem)}
- .left .hero{flex:1;grid-template-columns:minmax(0,1fr);align-content:space-between}
+ .left .hero{flex:1;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:space-between}.left .hero>svg{height:100%;max-height:none;min-height:0}
  .tiles{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);min-height:0}
  .card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"q s" "b o" "f o";column-gap:1.3rem}
  .q{grid-area:q}.big{grid-area:b}.slots{grid-area:s}.opts{grid-area:o}.fb{grid-area:f}
