@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Petualangan Anak Shalih</title>
+<meta name="claude:search" content="Game edukasi islami untuk anak TK Kelompok B dengan delapan permainan: rukun Islam, rukun iman, urutan wudhu, kisah para nabi, Asmaul Husna, sikap shalih, huruf hijaiyah berharakat, dan urutan surat Juz 'Amma. Anak mengetuk jawaban, mendapat bintang, mendengar soal dibacakan, dan membuka piagam setelah semua permainan selesai. Tokoh anak muslim tanpa wajah berpakaian syar'i, warna biru dan jingga, mirip kuis atau game edukasi anak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Andika:wght@700&family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--b:#1565a8;--bd:#0d4f8a;--bl:#e8f1fb;--o:#f08a1c;--y:#ffc93c;--g:#2e9d5a;--ink:#1f2d3a;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--b);color:var(--ink);font:17px/1.45 'Nunito',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:4px solid var(--y);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:16px 16px 28px;min-height:100vh;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;align-items:center;gap:12px;color:#fff}
+.top img{width:52px;height:52px;border-radius:12px;background:#fff}
+.top div{flex:1;font:800 15px/1.15 'Baloo 2',sans-serif}.top b{display:block;font-size:20px}
+.pill{background:#fff2;border-radius:30px;padding:8px 14px;color:#fff;font-weight:800;display:flex;gap:8px;align-items:center;min-height:44px}
+.pill svg{width:22px;height:22px}
+/* home */
+.hero{background:linear-gradient(#1565a8,#1565a8) ;position:relative;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;color:#fff}
+.hero .tx{padding:24px 26px 28px}
+.hero h1{font:800 clamp(34px,6vw,52px)/1.02 'Baloo 2',sans-serif;margin:0 0 8px;color:var(--y)}
+.hero p{margin:0;font-weight:700;font-size:18px}
+.hero svg{width:100%;height:auto;display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.tile{background:#fff;border-radius:22px;padding:14px 14px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;box-shadow:0 6px 0 #0d4f8a;transition:transform .12s}
+.tile:hover{transform:translateY(-3px)}.tile:active{transform:translateY(3px);box-shadow:0 3px 0 #0d4f8a}
+.tile svg.ic{width:74px;height:62px}
+.tile b{font:800 20px/1.1 'Baloo 2',sans-serif;color:var(--bd)}
+.tile small{font-size:14px;color:#5a6b7a;font-weight:700}
+.st{display:flex;gap:2px}.st svg{width:24px;height:24px}
+.cert{background:var(--y);border-radius:24px;padding:18px 22px;display:flex;gap:16px;align-items:center;font-weight:800}
+.cert svg{width:90px;flex:none}
+.cert h2{font:800 26px/1.1 'Baloo 2',sans-serif;margin:0 0 4px;color:var(--bd)}
+.cert p{margin:0}
+.cert.lock{background:#fff2;color:#fff}.cert.lock h2{color:#fff}
+.note{color:#d6e6f7;font-size:14px;text-align:center;margin:0}
+/* game */
+.bar{display:flex;align-items:center;gap:10px}
+.back{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #0d4f8a;flex:none}
+.back svg{width:24px;height:24px}
+.bar h2{flex:1;margin:0;color:#fff;font:800 24px/1.1 'Baloo 2',sans-serif}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;background:#fff4}.dots i.on{background:var(--y)}.dots i.now{background:#fff}
+.card{background:#fff;border-radius:28px;padding:20px 20px 22px;display:flex;flex-direction:column;gap:16px}
+.q{display:flex;gap:12px;align-items:flex-start}
+.q p{margin:0;font:800 clamp(21px,3.4vw,27px)/1.2 'Baloo 2',sans-serif;flex:1}
+.spk{flex:none;width:50px;height:50px;border-radius:50%;background:var(--o);display:grid;place-items:center;box-shadow:0 4px 0 #b4600a}
+.spk svg{width:26px;height:26px}
+.big{background:var(--bl);border-radius:20px;padding:14px;text-align:center}
+.big .ar{font-family:'Amiri',serif;font-size:clamp(44px,9vw,70px);line-height:1.3;color:var(--bd)}
+.big .lt{font:800 22px 'Baloo 2';color:var(--o)}
+.word{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;direction:ltr}
+.word i{font-style:normal;width:clamp(36px,7vw,54px);height:clamp(44px,8.5vw,64px);border:3px solid #9bb5cc;border-radius:10px;display:grid;place-items:center;font:700 clamp(24px,5vw,36px) 'Andika',sans-serif;color:var(--bd);background:#fff}
+.word i.e{border:3px dashed var(--o);background:#fff7ec;color:var(--o)}.word i.s{border:0;width:12px;background:none}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.opt{background:var(--bl);border:3px solid #c9dcef;border-radius:20px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;font-weight:800;font-size:18px;line-height:1.2;text-align:center;transition:transform .1s}
+.opt:hover{border-color:var(--b)}
+.opt svg{width:100%;max-width:150px;height:90px}
+.opt .ar{font-family:'Amiri',serif;font-size:64px;line-height:1.2;color:var(--bd)}
+.opt.row{flex-direction:row;justify-content:flex-start;text-align:left}.opt.row svg{width:56px;height:56px;flex:none}
+.opt.ok{background:#dff5e7;border-color:var(--g)}
+.opt.no{animation:sh .4s}
+.opt.done{opacity:.35;pointer-events:none}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.slot{border:3px dashed #c9dcef;border-radius:16px;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:800;text-align:center;padding:4px;position:relative;line-height:1.15}
+.slot em{position:absolute;top:4px;left:8px;font:800 18px 'Baloo 2';color:var(--o);font-style:normal}
+.slot.f{border:3px solid var(--g);background:#dff5e7}
+.slot svg{width:60px;height:46px}
+.slot .ar{font-family:'Amiri',serif;font-size:24px;line-height:1.1;color:var(--bd)}
+.fb{display:flex;align-items:flex-end;gap:10px;min-height:96px}
+.fb svg{width:62px;height:96px;flex:none}
+.fb div{background:var(--bl);border-radius:18px 18px 18px 4px;padding:10px 14px;font-weight:800;font-size:17px;flex:1}
+.fb div.good{background:#dff5e7}.fb div.try{background:#fff1df}
+/* result */
+.res{background:#fff;border-radius:28px;padding:26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.res h2{font:800 40px/1 'Baloo 2';margin:0;color:var(--bd)}
+.res .st svg{width:64px;height:64px}
+.res .ar{font-family:'Amiri',serif;font-size:34px;color:var(--o)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{background:var(--o);color:#fff;border-radius:30px;padding:12px 26px;font:800 20px 'Baloo 2';box-shadow:0 5px 0 #b4600a;min-height:52px}
+.btn.alt{background:var(--b);box-shadow:0 5px 0 #0a3d6b}
+.res input{font:800 22px 'Baloo 2';text-align:center;border:3px solid #c9dcef;border-radius:16px;padding:8px 14px;width:min(100%,360px)}
+.hide{display:none!important}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero .tx{padding:20px 20px 0}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile svg.ic{width:58px;height:48px}.tile b{font-size:17px}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opt.row{grid-column:1/-1}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="boy" viewBox="0 0 100 170"><g stroke="#33261d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="40" cy="163" rx="10" ry="5" fill="#6b4f3a"/><ellipse cx="60" cy="163" rx="10" ry="5" fill="#6b4f3a"/>
+<rect x="34" y="108" width="14" height="54" rx="4" fill="#34495e"/><rect x="52" y="108" width="14" height="54" rx="4" fill="#34495e"/>
+<rect x="16" y="70" width="13" height="46" rx="6" transform="rotate(10 22 70)" fill="var(--shirt,#f08a1c)"/><rect x="71" y="70" width="13" height="46" rx="6" transform="rotate(-10 78 70)" fill="var(--shirt,#f08a1c)"/>
+<path d="M28 70Q50 60 72 70L75 120Q50 126 25 120Z" fill="var(--shirt,#f08a1c)"/><path d="M44 65L50 78L56 65" fill="none"/>
+<circle cx="14.5" cy="116" r="6" fill="#f3cfae"/><circle cx="85.5" cy="116" r="6" fill="#f3cfae"/>
+<rect x="44" y="55" width="12" height="10" fill="#f3cfae"/><circle cx="50" cy="38" r="21" fill="#f3cfae"/>
+<path d="M30 33L31 16Q50 10 69 16L70 33Q50 28 30 33Z" fill="#fff"/></g></symbol>
+<symbol id="girl" viewBox="0 0 100 170"><g stroke="#33261d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="42" cy="164" rx="8" ry="4.5" fill="#6b4f3a"/><ellipse cx="58" cy="164" rx="8" ry="4.5" fill="#6b4f3a"/>
+<path d="M32 86L21 160Q50 168 79 160L68 86Z" fill="#ffc93c"/>
+<rect x="16" y="70" width="13" height="46" rx="6" transform="rotate(10 22 70)" fill="#ffc93c"/><rect x="71" y="70" width="13" height="46" rx="6" transform="rotate(-10 78 70)" fill="#ffc93c"/>
+<circle cx="14.5" cy="116" r="6" fill="#f3cfae"/><circle cx="85.5" cy="116" r="6" fill="#f3cfae"/>
+<path d="M50 12C30 12 22 28 24 48C21 68 16 88 18 104Q50 115 82 104C84 88 79 68 76 48C78 28 70 12 50 12Z" fill="#0d4f8a"/>
+<path d="M50 62Q53 84 47 110" fill="none" stroke-width="1.5" opacity=".45"/><ellipse cx="50" cy="40" rx="15" ry="17" fill="#f3cfae"/></g></symbol>
+<symbol id="masjid" viewBox="0 0 200 160"><g stroke="#33261d" stroke-width="2.2" stroke-linejoin="round">
+<rect x="8" y="48" width="18" height="108" fill="#fff6e0"/><path d="M5 48L17 22L29 48Z" fill="#f08a1c"/><rect x="174" y="48" width="18" height="108" fill="#fff6e0"/><path d="M171 48L183 22L195 48Z" fill="#f08a1c"/>
+<rect x="34" y="78" width="132" height="78" fill="#fff6e0"/><path d="M58 78Q58 30 100 22Q142 30 142 78Z" fill="#f08a1c"/><line x1="100" y1="22" x2="100" y2="12"/>
+<path d="M97 1A6 6 0 1 0 106 10A4.6 4.6 0 1 1 97 1Z" fill="#ffc93c"/><path d="M86 156V118Q100 100 114 118V156Z" fill="#0d4f8a"/>
+<path d="M48 122V104Q56 93 64 104V122Z" fill="#0d4f8a"/><path d="M136 122V104Q144 93 152 104V122Z" fill="#0d4f8a"/></g></symbol>
+<symbol id="star" viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6" stroke="#33261d" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+<symbol id="drop" viewBox="0 0 10 14"><path d="M5 1Q0 8 1.5 11Q5 15 8.5 11Q10 8 5 1Z" fill="#6ec6ff" stroke="#33261d" stroke-width="1"/></symbol>
+<symbol id="spk" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z" fill="#fff"/><path d="M15 9Q17 12 15 15M18 6Q22 12 18 18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="ic-shalat" viewBox="0 0 40 40"><g stroke="#33261d" stroke-width="1.6" stroke-linejoin="round"><rect x="10" y="4" width="20" height="32" rx="2" fill="#1565a8"/><path d="M14 18Q20 7 26 18V31H14Z" fill="#ffc93c"/></g></symbol>
+<symbol id="ic-doa" viewBox="0 0 40 40"><g stroke="#33261d" stroke-width="1.6" stroke-linejoin="round" fill="#f3cfae"><path d="M19 35L12 31Q5 20 10 7Q13 5 15 8L19 22Z"/><path d="M21 35L28 31Q35 20 30 7Q27 5 25 8L21 22Z"/></g></symbol>
+<symbol id="ic-quran" viewBox="0 0 40 40"><g stroke="#33261d" stroke-width="1.6" stroke-linejoin="round"><path d="M4 11Q12 7 20 11Q28 7 36 11V33Q28 29 20 33Q12 29 4 33Z" fill="#2e8b57"/><path d="M20 11V33"/><circle cx="12" cy="20" r="3" fill="#ffc93c"/><circle cx="28" cy="20" r="3" fill="#ffc93c"/></g></symbol>
+<symbol id="ic-sedekah" viewBox="0 0 40 40"><path d="M20 35C6 25 3 16 8 10C12 5 18 7 20 13C22 7 28 5 32 10C37 16 34 25 20 35Z" fill="#f08a1c" stroke="#33261d" stroke-width="1.6"/></symbol>
+<symbol id="ic-hafal" viewBox="0 0 40 40"><g stroke="#33261d" stroke-width="1.6" stroke-linejoin="round"><path d="M4 13Q12 9 20 13Q28 9 36 13V33Q28 29 20 33Q12 29 4 33Z" fill="#fff"/><path d="M20 13V33"/><polygon points="20,1 22.6,6.4 28,7 24,10.6 25,16 20,13.3 15,16 16,10.6 12,7 17.4,6.4" fill="#ffc93c"/></g></symbol>
+<symbol id="ic-keran" viewBox="0 0 40 40"><g stroke="#33261d" stroke-width="1.6" stroke-linejoin="round"><path d="M4 6H26V14H20V18H12V14H4Z" fill="#c0c7c9"/><rect x="12" y="2" width="6" height="4" fill="#c0c7c9"/></g><use href="#drop" x="12" y="20" width="8" height="11"/><use href="#drop" x="20" y="27" width="7" height="10"/></symbol>
+<symbol id="ic-tv" viewBox="0 0 40 40"><g stroke="#33261d" stroke-width="1.6" stroke-linejoin="round"><path d="M14 4L20 10L26 4" fill="none"/><rect x="4" y="10" width="32" height="22" rx="3" fill="#555"/><rect x="8" y="14" width="24" height="14" rx="1" fill="#6ec6ff"/><path d="M12 32L10 37M28 32L30 37"/></g></symbol>
+<symbol id="ic-bub" viewBox="0 0 40 40"><path d="M6 6H34Q36 6 36 8V24Q36 26 34 26H17L9 34L11 26H6Q4 26 4 24V8Q4 6 6 6Z" fill="#fff" stroke="#33261d" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="ic-lemari" viewBox="0 0 40 40"><g stroke="#33261d" stroke-width="1.6"><rect x="8" y="3" width="24" height="34" rx="2" fill="#a0603a"/><path d="M20 3V37"/><circle cx="17" cy="20" r="1.3" fill="#ffc93c"/><circle cx="23" cy="20" r="1.3" fill="#ffc93c"/></g></symbol>
+<symbol id="ic-kue" viewBox="0 0 40 40"><g stroke="#33261d" stroke-width="1.6"><ellipse cx="20" cy="28" rx="17" ry="6" fill="#fff"/><circle cx="13" cy="23" r="5.5" fill="#c98b4f"/><circle cx="25" cy="22" r="5.5" fill="#c98b4f"/></g></symbol>
+<symbol id="ic-kabah" viewBox="0 0 60 50"><g stroke="#33261d" stroke-width="1.6"><path d="M2 46H58"/><path d="M14 16L30 10L46 16V46H14Z" fill="#222"/><path d="M14 22L30 16L46 22V26L30 20L14 26Z" fill="#ffc93c"/><rect x="34" y="30" width="7" height="12" fill="#ffc93c"/></g></symbol>
+<symbol id="ic-puasa" viewBox="0 0 60 50"><g stroke="#33261d" stroke-width="1.6"><path d="M38 8A16 16 0 1 0 50 34A12 12 0 1 1 38 8Z" fill="#ffc93c"/><ellipse cx="18" cy="42" rx="14" ry="4" fill="#fff"/><ellipse cx="12" cy="38" rx="3" ry="5" fill="#7a4a2a"/><ellipse cx="19" cy="37" rx="3" ry="5" fill="#7a4a2a"/><ellipse cx="25" cy="38" rx="3" ry="5" fill="#7a4a2a"/></g></symbol>
+<symbol id="ic-syahadat" viewBox="0 0 60 50"><g stroke="#33261d" stroke-width="1.6"><rect x="6" y="10" width="48" height="30" rx="3" fill="#fff6e0"/><circle cx="6" cy="25" r="4" fill="#e8c27a"/><circle cx="54" cy="25" r="4" fill="#e8c27a"/></g><text x="30" y="30" text-anchor="middle" font-family="Amiri" font-size="10" fill="#0d4f8a">لَا إِلٰهَ إِلَّا اللّٰهُ</text></symbol>
+<symbol id="ic-zakat" viewBox="0 0 60 50"><g stroke="#33261d" stroke-width="1.6"><path d="M18 16Q8 46 26 47Q44 46 34 16Z" fill="#e8c27a"/><path d="M18 16H34L31 10H21Z" fill="#e8c27a"/><circle cx="46" cy="40" r="6" fill="#ffc93c"/><circle cx="50" cy="32" r="5" fill="#ffc93c"/></g><text x="26" y="36" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="8" fill="#6b4f3a">BERAS</text></symbol>
+<symbol id="ic-sajadah" viewBox="0 0 60 50"><use href="#ic-shalat" x="10" y="2" width="40" height="46"/></symbol>
+<symbol id="ic-huruf" viewBox="0 0 60 50"><rect x="6" y="4" width="48" height="42" rx="8" fill="#fff6e0" stroke="#33261d" stroke-width="1.6"/><text x="30" y="36" text-anchor="middle" font-family="Amiri" font-size="30" fill="#1565a8">بَ</text></symbol>
+<symbol id="ic-abc" viewBox="0 0 60 50"><rect x="6" y="4" width="48" height="42" rx="8" fill="#fff" stroke="#33261d" stroke-width="1.6"/><text x="30" y="34" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="20" fill="#f08a1c">A_I</text></symbol>
+<symbol id="ic-kapal" viewBox="0 0 120 90"><path d="M4 74Q30 66 60 74Q90 82 116 74V90H4Z" fill="#6ec6ff"/><g stroke="#33261d" stroke-width="2" stroke-linejoin="round"><path d="M10 50H110L96 72H24Z" fill="#a0603a"/><rect x="36" y="30" width="48" height="20" fill="#e8c27a"/><path d="M32 30L60 16L88 30Z" fill="#a0603a"/><rect x="54" y="36" width="12" height="10" fill="#6b4f3a"/></g></symbol>
+</defs></svg>
+
+<div class="wrap" id="app"></div>
+
+<script>
+{
+const app=document.getElementById('app');
+const KEY='pas-b-stars',NKEY='pas-b-name';
+let stars={},name='';
+try{stars=JSON.parse(localStorage.getItem(KEY))||{};name=localStorage.getItem(NKEY)||''}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(stars));localStorage.setItem(NKEY,name)}catch(e){}};
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>sh(a).slice(0,n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const u=(id,vb='0 0 40 40')=>`<svg viewBox="${vb}"><use href="#${id}"/></svg>`;
+
+/* sound & speech */
+let ac=null,voice=true;
+const tone=(fs,d=.12,type='sine')=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;fs.forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d*1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*1.7);t+=d})}catch(e){}};
+const good=()=>tone([660,880,1100]),bad=()=>tone([220,180],.16,'triangle'),win=()=>tone([523,659,784,1046,1318],.14);
+const say=t=>{if(!voice)return;try{const s=speechSynthesis;s.cancel();const m=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));m.lang='id-ID';m.rate=.92;const v=s.getVoices().find(v=>/^id/i.test(v.lang));if(v)m.voice=v;s.speak(m)}catch(e){}};
+
+/* pictures */
+const W={
+niat:'<use href="#ic-doa" x="12" y="14" width="36" height="36"/><text x="30" y="12" text-anchor="middle" font-family="Amiri" font-size="10" fill="#0d4f8a">بِسْمِ اللّٰهِ</text>',
+tangan:'<use href="#ic-keran" x="16" y="0" width="28" height="28"/><g stroke="#33261d" stroke-width="1.5" fill="#f3cfae"><ellipse cx="24" cy="42" rx="7" ry="11" transform="rotate(-20 24 42)"/><ellipse cx="36" cy="42" rx="7" ry="11" transform="rotate(20 36 42)"/></g>',
+kumur:'<g stroke="#33261d" stroke-width="1.5"><path d="M20 18L23 54H37L40 18Z" fill="#bde6f5"/><path d="M21 28H39" stroke="#6ec6ff"/></g><g fill="#fff" stroke="#6ec6ff" stroke-width="1.2"><circle cx="44" cy="12" r="3"/><circle cx="38" cy="6" r="2"/><circle cx="48" cy="20" r="2"/></g>',
+wajah:'<ellipse cx="30" cy="32" rx="14" ry="17" fill="#f3cfae" stroke="#33261d" stroke-width="1.5"/><use href="#drop" x="8" y="14" width="7" height="10"/><use href="#drop" x="46" y="22" width="7" height="10"/><use href="#drop" x="10" y="38" width="6" height="9"/><use href="#drop" x="44" y="42" width="6" height="9"/>',
+siku:'<path d="M6 48H28L46 16" fill="none" stroke="#33261d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 48H28L46 16" fill="none" stroke="#f3cfae" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><use href="#drop" x="14" y="28" width="7" height="10"/><use href="#drop" x="36" y="36" width="7" height="10"/>',
+kepala:'<circle cx="30" cy="36" r="16" fill="#f3cfae" stroke="#33261d" stroke-width="1.5"/><ellipse cx="30" cy="16" rx="12" ry="6" fill="#f3cfae" stroke="#33261d" stroke-width="1.5"/><path d="M12 12Q30 0 48 12" fill="none" stroke="#1565a8" stroke-width="1.8" stroke-dasharray="3 2"/><path d="M48 12l-5-1 2 5" fill="none" stroke="#1565a8" stroke-width="1.8"/>',
+telinga:'<path d="M34 8C16 8 14 32 24 38C29 41 26 52 34 52C46 52 50 8 34 8Z" fill="#f3cfae" stroke="#33261d" stroke-width="1.5"/><path d="M34 18C26 18 25 30 31 32" fill="none" stroke="#33261d" stroke-width="1.5"/><use href="#drop" x="46" y="12" width="7" height="10"/><use href="#drop" x="8" y="30" width="7" height="10"/>',
+kaki:'<path d="M18 6H32V36Q52 38 52 50H16Q14 28 18 6Z" fill="#f3cfae" stroke="#33261d" stroke-width="1.5"/><use href="#drop" x="38" y="18" width="7" height="10"/><use href="#drop" x="6" y="26" width="7" height="10"/><path d="M4 56H56" stroke="#6ec6ff" stroke-width="2"/>'};
+const P={
+kapal:'<use href="#ic-kapal"/>',
+api:'<g stroke="#33261d" stroke-width="2" stroke-linejoin="round"><path d="M60 6Q86 34 80 58Q76 80 60 82Q44 80 40 58Q34 34 60 6Z" fill="#ff7a3c"/><path d="M60 34Q72 50 68 64Q64 74 60 74Q56 74 52 64Q48 50 60 34Z" fill="#ffc93c"/><path d="M30 84H90"/></g><g stroke="#33261d" stroke-width="1.4"><circle cx="20" cy="66" r="5" fill="#f08aa8"/><circle cx="100" cy="66" r="5" fill="#f08aa8"/><path d="M20 72V84M100 72V84" stroke="#3a8a3a" stroke-width="2"/></g>',
+ikan:'<path d="M4 70Q30 62 60 70Q90 78 116 70V90H4Z" fill="#6ec6ff"/><g stroke="#33261d" stroke-width="2" stroke-linejoin="round"><path d="M14 46Q20 18 60 20Q92 22 94 44L112 30L108 52L114 70L94 56Q86 70 56 70Q18 70 14 46Z" fill="#3b7fc4"/><path d="M22 52Q50 62 84 54" fill="none"/><circle cx="34" cy="38" r="3" fill="#33261d"/></g>',
+tongkat:'<g stroke="#33261d" stroke-width="2" stroke-linejoin="round"><path d="M4 88V20Q18 8 30 22Q40 34 40 88Z" fill="#6ec6ff"/><path d="M116 88V20Q102 8 90 22Q80 34 80 88Z" fill="#6ec6ff"/><path d="M40 88H80" stroke="#e8c27a" stroke-width="4"/><path d="M62 84L58 14Q58 6 66 8" fill="none" stroke="#a0603a" stroke-width="5" stroke-linecap="round"/></g>',
+semut:'<path d="M0 78H120" stroke="#a0603a" stroke-width="3"/><path d="M76 78Q92 54 108 78Z" fill="#c98b4f" stroke="#33261d" stroke-width="2"/><g stroke="#33261d" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M30 56L22 72M42 56L42 74M54 56L62 72M30 44L20 36M54 44L64 36M70 38L78 26M74 40L86 32"/></g><g fill="#33261d"><ellipse cx="26" cy="50" rx="13" ry="10"/><ellipse cx="46" cy="50" rx="8" ry="7"/><circle cx="64" cy="44" r="8"/></g>'};
+const pic=(k,lab)=>`<svg viewBox="0 0 120 90">${P[k]}</svg>${lab}`;
+const wpic=k=>`<svg viewBox="0 0 60 60">${W[k]}</svg>`;
+
+/* data */
+const RI=[['ic-syahadat','Syahadat'],['ic-sajadah','Shalat'],['ic-zakat','Zakat'],['ic-puasa','Puasa'],['ic-kabah','Haji']];
+const WU=[['niat','Niat & basmalah'],['tangan','Mencuci telapak tangan'],['kumur','Berkumur'],['wajah','Membasuh wajah'],['siku','Membasuh tangan sampai siku'],['kepala','Mengusap kepala'],['telinga','Membasuh telinga'],['kaki','Membasuh kaki']];
+const NB=[['Nabi Nuh','kapal','kapal','Nabi Nuh membuat bahtera atas perintah Allah, lalu selamat dari banjir besar.'],['Nabi Ibrahim','api','api','Nabi Ibrahim dibakar raja Namrud, tetapi Allah menjadikan apinya dingin.'],['Nabi Yunus','ikan','ikan besar','Nabi Yunus berdoa memohon ampun di dalam perut ikan besar.'],['Nabi Musa','tongkat','tongkat & laut','Dengan izin Allah, tongkat Nabi Musa membelah lautan.'],['Nabi Sulaiman','semut','semut','Nabi Sulaiman mendengar seekor semut berbicara kepada kawan-kawannya.']];
+const AH=[['الرَّحْمٰنُ','Ar-Rahmān','Maha Pengasih'],['الرَّحِيْمُ','Ar-Rahīm','Maha Penyayang'],['الْمَلِكُ','Al-Malik','Maha Merajai'],['الْقُدُّوْسُ','Al-Quddūs','Maha Suci'],['السَّلَامُ','As-Salām','Maha Memberi Kesejahteraan'],['الْخَالِقُ','Al-Khāliq','Maha Pencipta']];
+const SK=[['Adzan berkumandang saat kamu sedang menonton TV. Apa yang kamu lakukan?',['ic-keran','Mematikan TV, lalu berwudhu dan shalat'],['ic-tv','Terus menonton TV sampai selesai'],'Masya Allah! Shalat tepat waktu disukai Allah.'],
+['Temanmu jatuh saat bermain. Apa yang kamu lakukan?',['ic-sedekah','Menolong dan bertanya, kamu tidak apa-apa?'],['ic-bub','Menertawakannya','haha'],'Benar! Muslim yang baik suka menolong.'],
+['Kamu tidak sengaja memecahkan gelas Ibu. Apa yang kamu lakukan?',['ic-bub','Berkata jujur dan meminta maaf','maaf'],['ic-lemari','Diam saja dan bersembunyi'],'Hebat! Jujur itu disukai Allah.'],
+['Ada tamu datang ke rumahmu. Apa yang kamu lakukan?',['ic-bub','Mengucap salam dan bersalaman','salam'],['ic-bub','Berlari-lari dan berteriak','!!!'],'Bagus! Salam membuat hati senang.'],
+['Kamu punya dua kue, adikmu tidak punya. Apa yang kamu lakukan?',['ic-sedekah','Memberikan satu kue untuk adik'],['ic-kue','Memakan semuanya sendiri'],'Masya Allah! Berbagi itu indah.'],
+['Ibu sedang menyapu rumah. Apa yang kamu lakukan?',['ic-sedekah','Membantu Ibu merapikan mainan'],['ic-tv','Bermain dan membuat rumah berantakan'],'Benar! Anak shalih suka membantu orang tua.']];
+const HL=[['ب','b'],['ت','t'],['س','s'],['م','m'],['ج','j'],['د','d'],['ر','r'],['ك','k'],['ل','l'],['ن','n']];
+const HV=[['َ','a','fathah'],['ِ','i','kasrah'],['ُ','u','dhammah']];
+const KT=[['كَتَبَ','ka-ta-ba','menulis'],['جَلَسَ','ja-la-sa','duduk'],['ذَهَبَ','dza-ha-ba','pergi'],['أَكَلَ','a-ka-la','makan']];
+const SU=[[114,'An-Nās','الناس'],[113,'Al-Falaq','الفلق'],[112,'Al-Ikhlāsh','الإخلاص'],[111,'Al-Lahab','اللهب'],[110,'An-Nashr','النصر'],[109,'Al-Kāfirūn','الكافرون'],[108,'Al-Kautsar','الكوثر'],[107,"Al-Mā'ūn",'الماعون'],[106,'Quraisy','قريش'],[105,'Al-Fīl','الفيل'],[104,'Al-Humazah','الهمزة'],[103,"Al-'Ashr",'العصر'],[102,'At-Takātsur','التكاثر'],[101,"Al-Qāri'ah",'القارعة'],[100,"Al-'Ādiyāt",'العاديات'],[99,'Az-Zalzalah','الزلزلة'],[98,'Al-Bayyinah','البينة'],[97,'Al-Qadr','القدر'],[96,"Al-'Alaq",'العلق'],[95,'At-Tīn','التين'],[94,'Asy-Syarh','الشرح'],[93,'Adh-Dhuhā','الضحى'],[92,'Al-Lail','الليل'],[91,'Asy-Syams','الشمس'],[90,'Al-Balad','البلد'],[89,'Al-Fajr','الفجر'],[88,'Al-Ghāsyiyah','الغاشية'],[87,"Al-A'lā",'الأعلى'],[86,'Ath-Thāriq','الطارق'],[85,'Al-Burūj','البروج'],[84,'Al-Insyiqāq','الانشقاق'],[83,'Al-Muthaffifīn','المطففين'],[82,'Al-Infithār','الانفطار'],[81,'At-Takwīr','التكوير'],[80,"'Abasa",'عبس'],[79,"An-Nāzi'āt",'النازعات'],[78,"An-Naba'",'النبأ']];
+const RM=[['ALLAH','Allah'],['MALAIKAT','malaikat'],['KITAB','kitab-kitab Allah'],['RASUL','rasul-rasul Allah'],['HARI AKHIR','hari akhir'],['QADA & QADAR','qada dan qadar']];
+const ord=n=>['pertama','kedua','ketiga','keempat','kelima'][n];
+
+/* games */
+const G=[
+{id:'islam',t:'Rukun Islam',s:'Urutkan 5 rukun Islam',ic:u('ic-kabah','0 0 60 50'),r:()=>[
+ {k:'order',q:'Susun rukun Islam dari yang pertama sampai yang kelima!',items:RI.map(([i,l])=>({h:u(i,'0 0 60 50')+l,l}))},
+ ...pick([0,1,2,3,4],3).map(n=>({k:'choice',q:`Rukun Islam yang ${ord(n)} adalah?`,opts:pick(RI.filter((_,i)=>i!=n),2).concat([RI[n]]).map(([i,l])=>({h:u(i,'0 0 60 50')+l,ok:l==RI[n][1]}))}))]},
+{id:'iman',t:'Rukun Iman',s:'Temukan huruf yang hilang',ic:u('ic-abc','0 0 60 50'),r:()=>sh(RM).map(([w,sp])=>{const idx=[...w].map((c,i)=>/[A-Z]/.test(c)?i:-1).filter(i=>i>=0);const m=idx[Math.floor(Math.random()*idx.length)];const c=w[m];const others=pick('ABDEHIKLMNRSTU'.split('').filter(x=>x!=c),2);
+ return {k:'choice',q:`Iman kepada ${sp}. Huruf apa yang hilang?`,big:'<div class="word">'+[...w].map((x,i)=>i==m?'<i class="e">?</i>':x==' '?'<i class="s"></i>':`<i>${esc(x)}</i>`).join('')+'</div>',opts:sh([c,...others]).map(x=>({h:`<span style="font:700 40px Andika,sans-serif">${x}</span>`,ok:x==c})),fb:`Benar! Iman kepada ${sp}.`}})},
+{id:'wudhu',t:'Urutan Wudhu',s:'Susun 8 langkah wudhu',ic:u('ic-keran'),r:()=>[
+ {k:'order',q:'Susun langkah wudhu dari 1 sampai 4!',items:WU.slice(0,4).map(([k,l])=>({h:wpic(k)+l,l}))},
+ {k:'order',q:'Lanjutkan! Susun langkah wudhu 5 sampai 8!',start:4,items:WU.slice(4).map(([k,l])=>({h:wpic(k)+l,l}))},
+ ...pick([...WU.keys()],2).map(n=>({k:'choice',q:n==0?'Langkah wudhu yang pertama adalah?':`Langkah wudhu sesudah "${WU[n-1][1]}" adalah?`,opts:(n==0?[n,1,3]:[n,...pick([...WU.keys()].filter(i=>i!=n),2)]).map(i=>({h:wpic(WU[i][0])+WU[i][1],ok:i==n}))}))]},
+{id:'nabi',t:'Kisah Para Nabi',s:'Pasangkan nabi dengan kisahnya',ic:u('ic-kapal','0 0 120 90'),r:()=>sh(NB).map(([n,k,l,f])=>({k:'choice',q:`Gambar apa yang ada dalam kisah ${n}?`,opts:sh([[k,l],...pick(NB.filter(x=>x[1]!=k),2).map(x=>[x[1],x[2]])]).map(([kk,ll])=>({h:pic(kk,ll),ok:kk==k})),fb:f}))},
+{id:'asma',t:'Asmaul Husna',s:'Kenali nama Allah yang indah',ic:'<svg viewBox="0 0 60 50"><rect x="4" y="4" width="52" height="42" rx="10" fill="#0d4f8a"/><text x="30" y="34" text-anchor="middle" font-family="Amiri" font-size="22" fill="#ffc93c">اللّٰه</text></svg>',r:()=>sh(AH).map(([a,l,m])=>({k:'choice',q:`${l}. Apa artinya?`,big:`<div class="ar">${a}</div><div class="lt">${l}</div>`,opts:sh([m,...pick(AH.filter(x=>x[2]!=m),2).map(x=>x[2])]).map(x=>({h:x,ok:x==m})),fb:`Benar! ${l} artinya Allah ${m}.`}))},
+{id:'sikap',t:'Sikap Anak Shalih',s:'Pilih sikap yang disukai Allah',ic:u('ic-sedekah'),r:()=>sh(SK).slice(0,5).map(([q,a,b,f])=>({k:'choice',row:1,q,opts:sh([[a,1],[b,0]]).map(([[i,t,w],ok])=>({h:`<svg viewBox="0 0 40 40"><use href="#${i}"/>${w?`<text x="20" y="20" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="9" fill="#0d4f8a">${w}</text>`:''}</svg><span>${t}</span>`,ok:!!ok})),fb:f}))},
+{id:'huruf',t:'Huruf Berharakat',s:'Baca fathah, kasrah, dhammah',ic:u('ic-huruf','0 0 60 50'),r:()=>[
+ ...pick(HL,5).map(([c,b])=>{const v=HV[Math.floor(Math.random()*3)];return {k:'choice',q:`Mana yang dibaca "${b}${v[1]}"?`,opts:sh(HV).map(x=>({h:`<span class="ar">${c+x[0]}</span>`,ok:x==v})),fb:`Benar! ${b}${v[1]} memakai harakat ${v[2]}.`}}),
+ ...pick(KT,3).map(([a,r,m])=>({k:'choice',q:`Mana kata yang artinya "${m}"?`,opts:sh([[a,r],...pick(KT.filter(x=>x[0]!=a),2).map(x=>[x[0],x[1]])]).map(([x,rr])=>({h:`<span class="ar" style="font-size:40px">${x}</span><small>${rr}</small>`,ok:x==a})),fb:`Benar! ${r} artinya ${m}.`}))]},
+{id:'surat',t:"Urutan Surat Juz 'Amma",s:"Dari An-Nās sampai An-Naba'",ic:u('ic-hafal'),r:()=>{const st=sh([...Array(SU.length-3).keys()]).slice(0,4).sort((a,b)=>a-b);return st.map(s=>({k:'order',q:'Susun surat dari yang lebih dulu dihafal (dari An-Nās naik ke An-Naba\')!',items:SU.slice(s,s+4).map(([n,l,a])=>({h:`<span class="ar">${a}</span>${l}`,l,n}))}))}}];
+
+/* screens */
+const starRow=(n,max=3)=>'<span class="st">'+[...Array(max)].map((_,i)=>`<svg viewBox="0 0 24 24"><use href="#star" fill="${i<n?'#ffc93c':'#e3ebf3'}"/></svg>`).join('')+'</span>';
+const head=`<div class="top"><img src="logo.png" alt="Logo PAUD KB TAUD SaQu Zidna Ilma"><div>PAUD KB<b>TAUD SaQu Zidna Ilma</b></div><button class="pill" id="vo" aria-pressed="true"><svg viewBox="0 0 24 24"><use href="#spk"/></svg><span>Suara</span></button></div>`;
+const bindVoice=()=>{const b=document.getElementById('vo');if(!b)return;const r=()=>{b.setAttribute('aria-pressed',voice);b.querySelector('span').textContent=voice?'Suara nyala':'Suara mati';b.style.opacity=voice?1:.6};r();b.onclick=()=>{voice=!voice;if(!voice)try{speechSynthesis.cancel()}catch(e){};r()}};
+
+function home(){
+ const total=G.reduce((s,g)=>s+(stars[g.id]||0),0),done=G.every(g=>stars[g.id]);
+ app.innerHTML=head+`<div class="hero"><div class="tx"><h1>Petualangan Anak Shalih</h1><p>Game liburan Kelompok B. Pilih permainan, jawab soalnya, dan kumpulkan bintang!</p><p style="margin-top:12px;font-size:22px;color:var(--y)">${starRow(Math.min(3,Math.ceil(total/8)))} ${total} / ${G.length*3} bintang</p></div><svg viewBox="0 0 360 230" aria-label="Anak laki-laki berpeci dan anak perempuan berhijab di depan masjid"><circle cx="310" cy="40" r="24" fill="#ffc93c"/><path d="M0 200Q180 160 360 196V230H0Z" fill="#7cc26a"/><use href="#masjid" x="100" y="50" width="170" height="136"/><use href="#boy" x="30" y="92" width="82" height="138"/><use href="#girl" x="262" y="92" width="82" height="138"/></svg></div>
+ <div class="tiles">${G.map(g=>`<button class="tile" data-g="${g.id}">${g.ic.replace('<svg','<svg class="ic"')}<b>${g.t}</b><small>${g.s}</small>${starRow(stars[g.id]||0)}</button>`).join('')}</div>
+ <div class="cert ${done?'':'lock'}"><svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="30" fill="${done?'#f08a1c':'#ffffff33'}" stroke="#33261d" stroke-width="2"/><path d="M34 70L26 96L40 88L50 98L52 72M66 70L74 96L60 88L50 98" fill="${done?'#1565a8':'#ffffff33'}" stroke="#33261d" stroke-width="2"/><use href="#star" x="34" y="26" width="32" height="32" fill="${done?'#ffc93c':'#ffffff55'}"/></svg><div><h2>${done?'Piagam Juara sudah terbuka!':'Piagam Juara'}</h2><p>${done?'Masya Allah, semua permainan sudah selesai.':'Selesaikan kedelapan permainan untuk membuka piagam.'}</p>${done?'<button class="btn alt" id="pc" style="margin-top:10px">Lihat piagam</button>':''}</div></div>
+ <p class="note">Bintang tersimpan di perangkat ini. Ayah/Bunda dapat menemani ananda dan menekan tombol suara untuk mendengar soal.</p>`;
+ bindVoice();
+ app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>play(G.find(g=>g.id==b.dataset.g)));
+ const pc=document.getElementById('pc');if(pc)pc.onclick=cert;
+ scrollTo(0,0);
+}
+
+function play(g){
+ const R=g.r();let i=0,miss=0,boyTurn=true;
+ const draw=()=>{
+  const r=R[i];boyTurn=!boyTurn;
+  app.innerHTML=head+`<div class="bar"><button class="back" id="bk" aria-label="Kembali ke menu"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20" fill="none" stroke="#0d4f8a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>${g.t}</h2><div class="dots">${R.map((_,j)=>`<i class="${j<i?'on':j==i?'now':''}"></i>`).join('')}</div></div>
+  <div class="card"><div class="q"><p>${esc(r.q)}</p><button class="spk" id="sp" aria-label="Bacakan soal"><svg viewBox="0 0 24 24"><use href="#spk"/></svg></button></div>
+  ${r.big?`<div class="big">${r.big}</div>`:''}
+  ${r.k=='order'?`<div class="slots" id="sl">${r.items.map((_,j)=>`<div class="slot"><em>${(r.start||0)+j+1}</em></div>`).join('')}</div>`:''}
+  <div class="opts" id="op"></div>
+  <div class="fb"><svg viewBox="0 0 100 170"><use href="#${boyTurn?'boy':'girl'}"/></svg><div id="fb">${r.k=='order'?'Ketuk gambar sesuai urutannya, mulai dari nomor 1.':'Ketuk jawaban yang benar!'}</div></div></div>`;
+  bindVoice();
+  document.getElementById('bk').onclick=home;
+  document.getElementById('sp').onclick=()=>say(r.q);
+  const op=document.getElementById('op'),fb=document.getElementById('fb');
+  const msg=(t,c)=>{fb.textContent=t;fb.className=c||''};
+  const next=t=>{good();msg(t,'good');say(t);setTimeout(()=>{i++;i<R.length?draw():finish()},Math.max(1500,t.length*55))};
+  if(r.k=='choice'){
+   const os=r.opts;
+   op.innerHTML=os.map((o,j)=>`<button class="opt${r.row?' row':''}" data-j="${j}">${o.h}</button>`).join('');
+   op.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=os[b.dataset.j];if(op.dataset.lock)return;
+    if(o.ok){op.dataset.lock=1;b.classList.add('ok');next(r.fb||pick(['Masya Allah, benar!','Hebat, jawabanmu benar!','Barakallahu fiik, benar!'],1)[0])}
+    else{miss++;bad();b.classList.remove('no');void b.offsetWidth;b.classList.add('no','done');msg('Belum tepat. Coba lagi, ya!','try')}});
+  }else{
+   const order=sh(r.items.map((it,j)=>({...it,j})));let n=0;const sl=document.getElementById('sl').children;
+   op.innerHTML=order.map(o=>`<button class="opt" data-j="${o.j}">${o.h}</button>`).join('');
+   op.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
+    if(j==n){tone([520+n*90],.1);sl[n].innerHTML+=b.innerHTML.replace(/<svg/,'<svg')+(r.items[j].n?`<small>Surat ke-${r.items[j].n}</small>`:'');sl[n].classList.add('f');b.classList.add('done');n++;
+     if(n==r.items.length)next(r.items[0].n?'Masya Allah, urutannya benar! Terus murajaah, ya.':'Masya Allah, urutannya benar semua!');}
+    else{miss++;bad();b.classList.remove('no');void b.offsetWidth;b.classList.add('no');msg(`Bukan itu. Cari nomor ${(r.start||0)+n+1}, ya!`,'try')}});
+  }
+  say(r.q);scrollTo(0,0);
+ };
+ const finish=()=>{
+  const s=miss<=1?3:miss<=4?2:1;stars[g.id]=Math.max(stars[g.id]||0,s);save();win();
+  const t=s==3?'Masya Allah, sempurna!':s==2?'Hebat, hampir sempurna!':'Bagus, terus berlatih, ya!';say(t);
+  app.innerHTML=head+`<div class="res"><div class="ar">بَارَكَ اللّٰهُ فِيْكَ</div><h2>${t}</h2>${starRow(s)}<p style="margin:0;font-weight:700">${g.t}: ${R.length} soal selesai${miss?`, ${miss} kali mencoba lagi`:' tanpa salah'}.</p><svg viewBox="0 0 230 140" style="width:min(70%,260px)"><use href="#boy" x="20" y="0" width="90" height="140"/><use href="#girl" x="120" y="0" width="90" height="140"/></svg><div class="btns"><button class="btn" id="ag">Main lagi</button><button class="btn alt" id="hm">Pilih permainan lain</button></div></div>`;
+  bindVoice();document.getElementById('ag').onclick=()=>play(g);document.getElementById('hm').onclick=home;scrollTo(0,0);
+ };
+ draw();
+}
+
+function cert(){
+ app.innerHTML=head+`<div class="res" style="border:10px solid var(--o)"><img src="logo.png" alt="Logo PAUD KB TAUD SaQu Zidna Ilma" style="width:90px;border-radius:16px"><div class="ar">بَارَكَ اللّٰهُ فِيْكَ</div><h2>Piagam Juara Liburan</h2><p style="margin:0;font-weight:800;color:var(--o);font-size:20px">Anak Shalih & Shalihah · Kelompok B</p><label for="nm" style="font-weight:700">Tulis namamu:</label><input id="nm" maxlength="40" autocomplete="off"><div id="nmv" style="font:800 30px 'Baloo 2';color:var(--bd);min-height:40px"></div><p style="margin:0;max-width:520px">telah menyelesaikan kedelapan permainan Petualangan Anak Shalih: rukun Islam, rukun iman, wudhu, kisah nabi, Asmaul Husna, sikap shalih, huruf berharakat, dan urutan surat.</p>${starRow(3)}<p style="margin:0;font-weight:700">PAUD KB TAUD SaQu Zidna Ilma</p><button class="btn alt" id="hm">Kembali ke menu</button></div>`;
+ bindVoice();
+ const nm=document.getElementById('nm'),v=document.getElementById('nmv');nm.value=name;v.textContent=name;
+ nm.oninput=()=>{name=nm.value;v.textContent=name;save()};
+ document.getElementById('hm').onclick=home;win();say('Masya Allah, selamat! Kamu juara liburan anak shalih.');
+}
+home();
+}
+</script>
+</body>
+</html>
