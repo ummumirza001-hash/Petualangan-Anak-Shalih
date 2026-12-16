@@ -87,11 +87,20 @@ button:focus-visible{outline:.25rem solid var(--y);outline-offset:.2rem}
 .fb div.good{background:#dff5e7}.fb div.try{background:#fff1df}
 /* result */
 .res{flex:1;background:#fff;border-radius:1.6rem;padding:1.5rem;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;min-height:0;overflow:auto}
-.res h2{font:800 clamp(2rem,6vh,3.6rem)/1 'Baloo 2';margin:0;color:var(--bd)}
+.res h2{font:800 clamp(1.6rem,min(5vh,7vw),3.6rem)/1.05 'Baloo 2';margin:0;color:var(--bd)}
 .res .st svg{width:clamp(3rem,10vh,6rem);height:clamp(3rem,10vh,6rem)}
 .res .ar{font-family:'Amiri',serif;font-size:2rem;color:var(--o)}
-.res>svg{width:auto!important;height:clamp(6rem,24vh,16rem);flex:none}
-.res img{width:clamp(4rem,12vh,7rem)!important}
+.res>svg{width:auto!important;height:clamp(5rem,18vh,14rem);flex:none}
+.res>img{width:clamp(4rem,12vh,7rem)!important}
+.ad{flex:none;display:flex;align-items:center;gap:1rem;background:var(--y);border-radius:1.4rem;padding:.8rem 1.2rem;color:var(--ink);box-shadow:0 .3rem 0 #c99a1c}
+.ad img{width:clamp(3.5rem,11vh,6.5rem);height:auto;border-radius:.8rem;flex:none;background:#fff}
+.adt{flex:1;display:flex;flex-direction:column;line-height:1.2;font-weight:700;gap:.1rem}
+.adk{font:800 1.2rem/1.1 "Baloo 2",sans-serif;color:#b4400a}
+.adt b{font:800 1.55rem/1.1 "Baloo 2",sans-serif;color:var(--bd)}
+.adig{font-size:.9rem;color:#5a4a1a}
+.adc{flex:none;display:flex;flex-direction:column;align-items:center;gap:.3rem;font-weight:700}
+.adc b{font:800 1.5rem "Baloo 2",sans-serif;color:var(--bd);white-space:nowrap}
+.btn.wa{background:#25a244;box-shadow:0 .3rem 0 #187a31;text-decoration:none;display:inline-flex;align-items:center;font-size:1.05rem;padding:.45rem 1.2rem;min-height:2.75rem}
 .btns{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
 .btn{background:var(--o);color:#fff;border-radius:2rem;padding:.7rem 1.6rem;font:800 1.2rem 'Baloo 2';box-shadow:0 .3rem 0 #b4600a;min-height:3rem}
 .btn.alt{background:var(--b);box-shadow:0 .3rem 0 #0a3d6b}
@@ -100,6 +109,7 @@ button:focus-visible{outline:.25rem solid var(--y);outline-offset:.2rem}
 @media(orientation:portrait) and (min-width:600px){.wrap.homew{height:100vh;height:100dvh}.home{grid-template-rows:auto minmax(0,1fr);min-height:0}.tiles{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);min-height:0}.hero svg{max-height:24vh}.left{gap:.7rem}}
 /* phone */
 @media(max-width:640px){.top img{width:2.7rem;height:2.7rem}.top b{font-size:1.05rem}.pill{padding:.4rem .7rem}.pill span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hero{grid-template-columns:minmax(0,1fr)}.hero .tx{padding:1.1rem 1.1rem 0}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.tile b{font-size:1.05rem}.tile small{display:none}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opt.row,.opt:nth-child(3):last-child{grid-column:1/-1}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}.q p{font-size:1.3rem}.bar h2{font-size:1.2rem}.card{padding:.9rem}}
+@media(max-width:640px){.res{padding:1rem;gap:.5rem}.res>svg{height:clamp(4rem,13vh,8rem)}.res .st svg{width:2.8rem;height:2.8rem}.btn{font-size:1.05rem;padding:.55rem 1.1rem}.ad{flex-wrap:wrap;gap:.6rem;padding:.7rem .9rem}.ad img{width:3.6rem}.adt{flex:1 1 calc(100% - 5rem)}.adk{font-size:1.05rem}.adt b{font-size:1.25rem}.adc{flex:1 1 100%;flex-direction:row;justify-content:space-between;flex-wrap:wrap}.adc span{display:none}.adc b{font-size:1.3rem}}
 /* wide landscape: laptop, tablet landscape, TV */
 @media(orientation:landscape) and (min-width:900px){
  .wrap.homew{height:100vh;height:100dvh}
@@ -124,7 +134,7 @@ button:focus-visible{outline:.25rem solid var(--y);outline-offset:.2rem}
  .card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"q s" "b o" "f o";column-gap:1rem;padding:.8rem}
  .q{grid-area:q}.big{grid-area:b}.slots{grid-area:s}.opts{grid-area:o}.fb{grid-area:f}
  .fb svg{display:none}.opts{grid-auto-rows:minmax(3.2rem,1fr)}.slot{min-height:3.6rem}
- .res>svg{display:none}
+ .res>svg{display:none}.ad{padding:.5rem .9rem}.ad img{width:3.2rem}.adig{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -247,7 +257,7 @@ const G=[
 {id:'sikap',t:'Sikap Anak Shalih',s:'Pilih sikap yang disukai Allah',ic:u('ic-sedekah'),r:()=>sh(SK).slice(0,5).map(([q,a,b,f])=>({k:'choice',row:1,q,opts:sh([[a,1],[b,0]]).map(([[i,t,w],ok])=>({h:`<svg viewBox="0 0 40 40"><use href="#${i}"/>${w?`<text x="20" y="20" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="9" fill="#0d4f8a">${w}</text>`:''}</svg><span>${t}</span>`,ok:!!ok})),fb:f}))},
 {id:'huruf',t:'Huruf Berharakat',s:'Baca fathah, kasrah, dhammah',ic:u('ic-huruf','0 0 60 50'),r:()=>[
  ...pick(HL,5).map(([c,b])=>{const v=HV[Math.floor(Math.random()*3)];return {k:'choice',q:`Mana yang dibaca "${b}${v[1]}"?`,opts:sh(HV).map(x=>({h:`<span class="ar">${c+x[0]}</span>`,ok:x==v})),fb:`Benar! ${b}${v[1]} memakai harakat ${v[2]}.`}}),
- ...pick(KT,3).map(([a,r,m])=>({k:'choice',q:`Mana kata yang artinya "${m}"?`,opts:sh([[a,r],...pick(KT.filter(x=>x[0]!=a),2).map(x=>[x[0],x[1]])]).map(([x,rr])=>({h:`<span class="ar" style="font-size:40px">${x}</span><small>${rr}</small>`,ok:x==a})),fb:`Benar! ${r} artinya ${m}.`}))]},
+ ...pick(KT,3).map(([a,r,m])=>({k:'choice',q:`Mana kata yang artinya "${m}"?`,opts:sh([[a,r],...pick(KT.filter(x=>x[0]!=a),2).map(x=>[x[0],x[1]])]).map(([x,rr])=>({h:`<span class="ar" style="font-size:clamp(2rem,min(8vh,6vw),4.5rem)">${x}</span><small>${rr}</small>`,ok:x==a})),fb:`Benar! ${r} artinya ${m}.`}))]},
 {id:'surat',t:"Urutan Surat Juz 'Amma",s:"Dari An-Nās sampai An-Naba'",ic:u('ic-hafal'),r:()=>{const st=sh([...Array(SU.length-3).keys()]).slice(0,4).sort((a,b)=>a-b);return st.map(s=>({k:'order',q:'Susun surat dari yang lebih dulu dihafal (dari An-Nās naik ke An-Naba\')!',items:SU.slice(s,s+4).map(([n,l,a])=>({h:`<span class="ar">${a}</span>${l}`,l,n}))}))}}];
 
 /* screens */
@@ -259,6 +269,8 @@ const bindFs=()=>{const b=document.getElementById('fs');if(!b)return;if(!fsOk){b
 document.addEventListener('fullscreenchange',bindFs);document.addEventListener('webkitfullscreenchange',bindFs);
 const bindVoice=()=>{bindFs();const b=document.getElementById('vo');if(!b)return;const r=()=>{b.setAttribute('aria-pressed',voice);b.querySelector('span').textContent=voice?'Suara nyala':'Suara mati';b.style.opacity=voice?1:.6};r();b.onclick=()=>{voice=!voice;if(!voice)try{speechSynthesis.cancel()}catch(e){};r()}};
 
+const WA="https://wa.me/6285694317315?text="+encodeURIComponent("Assalamu'alaikum, saya ingin bertanya tentang pendaftaran siswa baru TAUD SaQu Zidna Ilma Tahun Pelajaran 2027/2028.");
+const AD=`<aside class="ad" aria-label="Iklan pendaftaran siswa baru TAUD SaQu Zidna Ilma"><img src="logo.png" alt="Logo PAUD KB TAUD SaQu Zidna Ilma"><div class="adt"><span class="adk">Telah dibuka pendaftaran siswa baru!</span><b>TAUD SaQu Zidna Ilma</b><span>Tahun Pelajaran 2027/2028</span><span class="adig">Instagram: @taudsaqu.zidnailma</span></div><div class="adc"><span>Hubungi</span><b>0856-9431-7315</b><a class="btn wa" href="${WA}" target="_blank" rel="noopener">Chat WhatsApp</a></div></aside>`;
 function home(){
  const total=G.reduce((s,g)=>s+(stars[g.id]||0),0),done=G.every(g=>stars[g.id]);
  app.className='wrap homew';
@@ -308,7 +320,7 @@ function play(g){
   app.className="wrap full";const s=miss<=1?3:miss<=4?2:1;stars[g.id]=Math.max(stars[g.id]||0,s);save();win();
   const t=s==3?'Masya Allah, sempurna!':s==2?'Hebat, hampir sempurna!':'Bagus, terus berlatih, ya!';say(t);
   app.innerHTML=head+`<div class="res"><div class="ar">بَارَكَ اللّٰهُ فِيْكَ</div><h2>${t}</h2>${starRow(s)}<p style="margin:0;font-weight:700">${g.t}: ${R.length} soal selesai${miss?`, ${miss} kali mencoba lagi`:' tanpa salah'}.</p><svg viewBox="0 0 230 140" style="width:min(70%,260px)"><use href="#boy" x="20" y="0" width="90" height="140"/><use href="#girl" x="120" y="0" width="90" height="140"/></svg><div class="btns"><button class="btn" id="ag">Main lagi</button><button class="btn alt" id="hm">Pilih permainan lain</button></div></div>`;
-  bindVoice();document.getElementById('ag').onclick=()=>play(g);document.getElementById('hm').onclick=home;scrollTo(0,0);
+  app.insertAdjacentHTML("beforeend",AD);bindVoice();document.getElementById("ag").onclick=()=>play(g);document.getElementById('hm').onclick=home;scrollTo(0,0);
  };
  draw();
 }
@@ -316,7 +328,7 @@ function play(g){
 function cert(){
  app.className="wrap full";
  app.innerHTML=head+`<div class="res" style="border:10px solid var(--o)"><img src="logo.png" alt="Logo PAUD KB TAUD SaQu Zidna Ilma" style="width:90px;border-radius:16px"><div class="ar">بَارَكَ اللّٰهُ فِيْكَ</div><h2>Piagam Juara Liburan</h2><p style="margin:0;font-weight:800;color:var(--o);font-size:20px">Anak Shalih & Shalihah · Kelompok B</p><label for="nm" style="font-weight:700">Tulis namamu:</label><input id="nm" maxlength="40" autocomplete="off"><div id="nmv" style="font:800 30px 'Baloo 2';color:var(--bd);min-height:40px"></div><p style="margin:0;max-width:520px">telah menyelesaikan kedelapan permainan Petualangan Anak Shalih: rukun Islam, rukun iman, wudhu, kisah nabi, Asmaul Husna, sikap shalih, huruf berharakat, dan urutan surat.</p>${starRow(3)}<p style="margin:0;font-weight:700">PAUD KB TAUD SaQu Zidna Ilma</p><button class="btn alt" id="hm">Kembali ke menu</button></div>`;
- bindVoice();
+ app.insertAdjacentHTML("beforeend",AD);bindVoice();
  const nm=document.getElementById('nm'),v=document.getElementById('nmv');nm.value=name;v.textContent=name;
  nm.oninput=()=>{name=nm.value;v.textContent=name;save()};
  document.getElementById('hm').onclick=home;win();say('Masya Allah, selamat! Kamu juara liburan anak shalih.');
