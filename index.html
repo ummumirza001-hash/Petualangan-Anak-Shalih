@@ -2,7 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1565a8">
 <title>Game Petualangan Anak Shalih</title>
 <meta name="claude:search" content="Game edukasi islami untuk anak TK Kelompok B dengan delapan permainan: rukun Islam, rukun iman, urutan wudhu, kisah para nabi, Asmaul Husna, sikap shalih, huruf hijaiyah berharakat, dan urutan surat Juz 'Amma. Anak mengetuk jawaban, mendapat bintang, mendengar soal dibacakan, dan membuka piagam setelah semua permainan selesai. Tokoh anak muslim tanpa wajah berpakaian syar'i, warna biru dan jingga, mirip kuis atau game edukasi anak.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,84 +12,120 @@
 <style>
 :root{--b:#1565a8;--bd:#0d4f8a;--bl:#e8f1fb;--o:#f08a1c;--y:#ffc93c;--g:#2e9d5a;--ink:#1f2d3a;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;min-height:100%}
-body{background:var(--b);color:var(--ink);font:17px/1.45 'Nunito',system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-button:focus-visible{outline:4px solid var(--y);outline-offset:3px}
-.wrap{max-width:960px;margin:0 auto;padding:16px 16px 28px;min-height:100vh;display:flex;flex-direction:column;gap:14px}
-.top{display:flex;align-items:center;gap:12px;color:#fff}
-.top img{width:52px;height:52px;border-radius:12px;background:#fff}
-.top div{flex:1;font:800 15px/1.15 'Baloo 2',sans-serif}.top b{display:block;font-size:20px}
-.pill{background:#fff2;border-radius:30px;padding:8px 14px;color:#fff;font-weight:800;display:flex;gap:8px;align-items:center;min-height:44px}
-.pill svg{width:22px;height:22px}
+html{font-size:clamp(15px,calc(.42vw + .9vh + 5px),30px);-webkit-text-size-adjust:100%}
+html,body{margin:0;min-height:100%;background:var(--b)}
+body{color:var(--ink);font:1rem/1.45 'Nunito',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible{outline:.25rem solid var(--y);outline-offset:.2rem}
+.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:.8rem;padding:max(.8rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left))}
+.wrap.full{height:100vh;height:100dvh}
+.top{display:flex;align-items:center;gap:.7rem;color:#fff;flex:none}
+.top img{width:3rem;height:3rem;border-radius:.7rem;background:#fff}
+.top div{flex:1;font:800 .85rem/1.15 'Baloo 2',sans-serif}.top b{display:block;font-size:1.2rem}
+.pill{background:#fff2;border-radius:2rem;padding:.4rem .9rem;color:#fff;font-weight:800;font-size:.95rem;display:flex;gap:.45rem;align-items:center;min-height:2.75rem;flex:none}
+.pill svg{width:1.3rem;height:1.3rem}
 /* home */
-.hero{background:linear-gradient(#1565a8,#1565a8) ;position:relative;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;color:#fff}
-.hero .tx{padding:24px 26px 28px}
-.hero h1{font:800 clamp(34px,6vw,52px)/1.02 'Baloo 2',sans-serif;margin:0 0 8px;color:var(--y)}
-.hero p{margin:0;font-weight:700;font-size:18px}
+.home{flex:1;display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);align-content:start}
+.left{display:flex;flex-direction:column;gap:1rem}
+.hero{border-radius:1.6rem;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;color:#fff;background:#ffffff14}
+.hero .tx{padding:1.4rem 1.6rem 1.6rem}
+.hero h1{font:800 clamp(2.1rem,4.4vw,3.8rem)/1.02 'Baloo 2',sans-serif;margin:0 0 .5rem;color:var(--y)}
+.hero p{margin:0;font-weight:700;font-size:1.1rem}
+.hero .sc{margin-top:.7rem;font-size:1.3rem;color:var(--y);display:flex;gap:.5rem;align-items:center}
 .hero svg{width:100%;height:auto;display:block}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-.tile{background:#fff;border-radius:22px;padding:14px 14px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;box-shadow:0 6px 0 #0d4f8a;transition:transform .12s}
-.tile:hover{transform:translateY(-3px)}.tile:active{transform:translateY(3px);box-shadow:0 3px 0 #0d4f8a}
-.tile svg.ic{width:74px;height:62px}
-.tile b{font:800 20px/1.1 'Baloo 2',sans-serif;color:var(--bd)}
-.tile small{font-size:14px;color:#5a6b7a;font-weight:700}
-.st{display:flex;gap:2px}.st svg{width:24px;height:24px}
-.cert{background:var(--y);border-radius:24px;padding:18px 22px;display:flex;gap:16px;align-items:center;font-weight:800}
-.cert svg{width:90px;flex:none}
-.cert h2{font:800 26px/1.1 'Baloo 2',sans-serif;margin:0 0 4px;color:var(--bd)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
+.tile{min-height:0;overflow:hidden;background:#fff;border-radius:1.3rem;padding:.9rem .8rem .8rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;text-align:center;box-shadow:0 .35rem 0 #0d4f8a;transition:transform .12s}
+.tile:hover{transform:translateY(-3px)}.tile:active{transform:translateY(3px);box-shadow:0 .15rem 0 #0d4f8a}
+.tile svg.ic{width:min(7rem,60%);height:auto;aspect-ratio:6/5;flex:0 1 auto;min-height:1.5rem}
+.tile b{font:800 1.2rem/1.1 'Baloo 2',sans-serif;color:var(--bd)}
+.tile small{font-size:.85rem;color:#5a6b7a;font-weight:700;line-height:1.25}
+.st{display:flex;gap:.1rem}.st svg{width:1.45rem;height:1.45rem}
+.cert{background:var(--y);border-radius:1.4rem;padding:1rem 1.3rem;display:flex;gap:1rem;align-items:center;font-weight:800}
+.cert svg{width:5rem;flex:none}
+.cert h2{font:800 1.5rem/1.1 'Baloo 2',sans-serif;margin:0 0 .25rem;color:var(--bd)}
 .cert p{margin:0}
 .cert.lock{background:#fff2;color:#fff}.cert.lock h2{color:#fff}
-.note{color:#d6e6f7;font-size:14px;text-align:center;margin:0}
+.note{color:#d6e6f7;font-size:.85rem;text-align:center;margin:0}
 /* game */
-.bar{display:flex;align-items:center;gap:10px}
-.back{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #0d4f8a;flex:none}
-.back svg{width:24px;height:24px}
-.bar h2{flex:1;margin:0;color:#fff;font:800 24px/1.1 'Baloo 2',sans-serif}
-.dots{display:flex;gap:6px;flex-wrap:wrap}
-.dots i{width:14px;height:14px;border-radius:50%;background:#fff4}.dots i.on{background:var(--y)}.dots i.now{background:#fff}
-.card{background:#fff;border-radius:28px;padding:20px 20px 22px;display:flex;flex-direction:column;gap:16px}
-.q{display:flex;gap:12px;align-items:flex-start}
-.q p{margin:0;font:800 clamp(21px,3.4vw,27px)/1.2 'Baloo 2',sans-serif;flex:1}
-.spk{flex:none;width:50px;height:50px;border-radius:50%;background:var(--o);display:grid;place-items:center;box-shadow:0 4px 0 #b4600a}
-.spk svg{width:26px;height:26px}
-.big{background:var(--bl);border-radius:20px;padding:14px;text-align:center}
-.big .ar{font-family:'Amiri',serif;font-size:clamp(44px,9vw,70px);line-height:1.3;color:var(--bd)}
-.big .lt{font:800 22px 'Baloo 2';color:var(--o)}
-.word{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;direction:ltr}
-.word i{font-style:normal;width:clamp(36px,7vw,54px);height:clamp(44px,8.5vw,64px);border:3px solid #9bb5cc;border-radius:10px;display:grid;place-items:center;font:700 clamp(24px,5vw,36px) 'Andika',sans-serif;color:var(--bd);background:#fff}
-.word i.e{border:3px dashed var(--o);background:#fff7ec;color:var(--o)}.word i.s{border:0;width:12px;background:none}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.opt{background:var(--bl);border:3px solid #c9dcef;border-radius:20px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;font-weight:800;font-size:18px;line-height:1.2;text-align:center;transition:transform .1s}
+.bar{display:flex;align-items:center;gap:.6rem;flex:none}
+.back{width:2.9rem;height:2.9rem;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 .25rem 0 #0d4f8a;flex:none}
+.back svg{width:1.4rem;height:1.4rem}
+.bar h2{flex:1;margin:0;color:#fff;font:800 1.45rem/1.1 'Baloo 2',sans-serif}
+.dots{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:flex-end}
+.dots i{width:.85rem;height:.85rem;border-radius:50%;background:#fff4}.dots i.on{background:var(--y)}.dots i.now{background:#fff}
+.card{flex:1;min-height:0;background:#fff;border-radius:1.6rem;padding:1.2rem;display:flex;flex-direction:column;gap:.9rem}
+.q{display:flex;gap:.7rem;align-items:flex-start}
+.q p{margin:0;font:800 1.55rem/1.2 'Baloo 2',sans-serif;flex:1}
+.spk{flex:none;width:3rem;height:3rem;border-radius:50%;background:var(--o);display:grid;place-items:center;box-shadow:0 .25rem 0 #b4600a}
+.spk svg{width:1.5rem;height:1.5rem}
+.big{background:var(--bl);border-radius:1.2rem;padding:.8rem;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.big .ar{font-family:'Amiri',serif;font-size:clamp(2.8rem,9vh,5.5rem);line-height:1.3;color:var(--bd)}
+.big .lt{font:800 1.3rem 'Baloo 2';color:var(--o)}
+.word{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap;direction:ltr}
+.word i{font-style:normal;width:clamp(2.2rem,7vw,4rem);height:clamp(2.7rem,8.5vw,4.8rem);border:.18rem solid #9bb5cc;border-radius:.6rem;display:grid;place-items:center;font:700 clamp(1.5rem,5vw,2.7rem) 'Andika',sans-serif;color:var(--bd);background:#fff}
+.word i.e{border:.18rem dashed var(--o);background:#fff7ec;color:var(--o)}.word i.s{border:0;width:.7rem;background:none}
+.opts{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));grid-auto-rows:minmax(5rem,1fr);gap:.75rem}
+.opt{background:var(--bl);border:.18rem solid #c9dcef;border-radius:1.2rem;padding:.7rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;font-weight:800;font-size:1.1rem;line-height:1.2;text-align:center;transition:transform .1s;min-height:0;overflow:hidden}
 .opt:hover{border-color:var(--b)}
-.opt svg{width:100%;max-width:150px;height:90px}
-.opt .ar{font-family:'Amiri',serif;font-size:64px;line-height:1.2;color:var(--bd)}
-.opt.row{flex-direction:row;justify-content:flex-start;text-align:left}.opt.row svg{width:56px;height:56px;flex:none}
+.opt svg{width:100%;flex:1 1 0;min-height:3rem;max-height:11rem}
+.opt .ar{font-family:'Amiri',serif;font-size:clamp(2rem,min(10vh,7vw),6.5rem);line-height:1.15;color:var(--bd)}
+.opt small{font-size:.9rem;color:#5a6b7a}
+.opt.row{flex-direction:row;justify-content:flex-start;text-align:left;font-size:1.2rem}.opt.row svg{width:clamp(3rem,9vh,6rem);height:clamp(3rem,9vh,6rem);flex:none;max-height:none}
 .opt.ok{background:#dff5e7;border-color:var(--g)}
 .opt.no{animation:sh .4s}
 .opt.done{opacity:.35;pointer-events:none}
 @keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
-.slot{border:3px dashed #c9dcef;border-radius:16px;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:800;text-align:center;padding:4px;position:relative;line-height:1.15}
-.slot em{position:absolute;top:4px;left:8px;font:800 18px 'Baloo 2';color:var(--o);font-style:normal}
-.slot.f{border:3px solid var(--g);background:#dff5e7}
-.slot svg{width:60px;height:46px}
-.slot .ar{font-family:'Amiri',serif;font-size:24px;line-height:1.1;color:var(--bd)}
-.fb{display:flex;align-items:flex-end;gap:10px;min-height:96px}
-.fb svg{width:62px;height:96px;flex:none}
-.fb div{background:var(--bl);border-radius:18px 18px 18px 4px;padding:10px 14px;font-weight:800;font-size:17px;flex:1}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5rem),1fr));gap:.5rem}
+.slot{border:.18rem dashed #c9dcef;border-radius:1rem;min-height:clamp(4.5rem,13vh,8rem);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;text-align:center;padding:.25rem;position:relative;line-height:1.15}
+.slot em{position:absolute;top:.2rem;left:.5rem;font:800 1.1rem 'Baloo 2';color:var(--o);font-style:normal}
+.slot.f{border:.18rem solid var(--g);background:#dff5e7}
+.slot svg{width:70%;height:auto;max-height:55%;flex:1 1 0;min-height:1.5rem}
+.slot .ar{font-family:'Amiri',serif;font-size:1.5rem;line-height:1.1;color:var(--bd)}
+.fb{display:flex;align-items:flex-end;gap:.6rem;flex:none}
+.fb svg{width:3.6rem;height:5.8rem;flex:none}
+.fb div{background:var(--bl);border-radius:1.1rem 1.1rem 1.1rem .25rem;padding:.6rem .9rem;font-weight:800;font-size:1.05rem;flex:1}
 .fb div.good{background:#dff5e7}.fb div.try{background:#fff1df}
 /* result */
-.res{background:#fff;border-radius:28px;padding:26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
-.res h2{font:800 40px/1 'Baloo 2';margin:0;color:var(--bd)}
-.res .st svg{width:64px;height:64px}
-.res .ar{font-family:'Amiri',serif;font-size:34px;color:var(--o)}
-.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.btn{background:var(--o);color:#fff;border-radius:30px;padding:12px 26px;font:800 20px 'Baloo 2';box-shadow:0 5px 0 #b4600a;min-height:52px}
-.btn.alt{background:var(--b);box-shadow:0 5px 0 #0a3d6b}
-.res input{font:800 22px 'Baloo 2';text-align:center;border:3px solid #c9dcef;border-radius:16px;padding:8px 14px;width:min(100%,360px)}
-.hide{display:none!important}
-@media(max-width:640px){.top img{width:44px;height:44px}.top b{font-size:17px}.pill{flex:none;padding:8px 12px}.pill span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hero{grid-template-columns:1fr}.hero .tx{padding:20px 20px 0}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile svg.ic{width:58px;height:48px}.tile b{font-size:17px}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opt.row{grid-column:1/-1}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.res{flex:1;background:#fff;border-radius:1.6rem;padding:1.5rem;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;min-height:0;overflow:auto}
+.res h2{font:800 clamp(2rem,6vh,3.6rem)/1 'Baloo 2';margin:0;color:var(--bd)}
+.res .st svg{width:clamp(3rem,10vh,6rem);height:clamp(3rem,10vh,6rem)}
+.res .ar{font-family:'Amiri',serif;font-size:2rem;color:var(--o)}
+.res>svg{width:auto!important;height:clamp(6rem,24vh,16rem);flex:none}
+.res img{width:clamp(4rem,12vh,7rem)!important}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+.btn{background:var(--o);color:#fff;border-radius:2rem;padding:.7rem 1.6rem;font:800 1.2rem 'Baloo 2';box-shadow:0 .3rem 0 #b4600a;min-height:3rem}
+.btn.alt{background:var(--b);box-shadow:0 .3rem 0 #0a3d6b}
+.res input{font:800 1.3rem 'Baloo 2';text-align:center;border:.18rem solid #c9dcef;border-radius:1rem;padding:.5rem .9rem;width:min(100%,22rem)}
+/* tablet portrait */
+@media(orientation:portrait) and (min-width:600px){.wrap.homew{height:100vh;height:100dvh}.home{grid-template-rows:auto minmax(0,1fr);min-height:0}.tiles{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);min-height:0}.hero svg{max-height:24vh}.left{gap:.7rem}}
+/* phone */
+@media(max-width:640px){.top img{width:2.7rem;height:2.7rem}.top b{font-size:1.05rem}.pill{padding:.4rem .7rem}.pill span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hero{grid-template-columns:minmax(0,1fr)}.hero .tx{padding:1.1rem 1.1rem 0}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.tile b{font-size:1.05rem}.tile small{display:none}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opt.row,.opt:nth-child(3):last-child{grid-column:1/-1}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}.q p{font-size:1.3rem}.bar h2{font-size:1.2rem}.card{padding:.9rem}}
+/* wide landscape: laptop, tablet landscape, TV */
+@media(orientation:landscape) and (min-width:900px){
+ .wrap.homew{height:100vh;height:100dvh}
+ .home{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);align-content:stretch;min-height:0}
+ .left{min-height:0;overflow:auto}.hero svg{max-height:38vh;object-fit:contain}
+ .opt.row{flex-direction:column;justify-content:center;text-align:center;font-size:1.35rem}.opt.row svg{width:clamp(4rem,18vh,9rem);height:clamp(4rem,18vh,9rem)}
+ .left .hero{flex:1;grid-template-columns:minmax(0,1fr);align-content:space-between}
+ .tiles{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);min-height:0}
+ .card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"q s" "b o" "f o";column-gap:1.3rem}
+ .q{grid-area:q}.big{grid-area:b}.slots{grid-area:s}.opts{grid-area:o}.fb{grid-area:f}
+ .big{align-self:stretch}.q p{font-size:1.8rem}
+ .fb svg{width:5rem;height:8rem}
+}
+/* short landscape: phones sideways */
+@media(orientation:landscape) and (max-height:560px){
+ html{font-size:clamp(12px,2.7vh,17px)}
+ .wrap{gap:.5rem}
+ .home{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}
+ .left .hero{grid-template-columns:minmax(0,1fr)}.hero svg{display:none}.note{display:none}
+ .wrap.homew{height:100vh;height:100dvh}.home{min-height:0}.left{min-height:0;overflow:auto}
+ .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;grid-auto-rows:minmax(0,1fr);min-height:0}.tile small{display:none}.tile .st svg{width:1.1rem;height:1.1rem}
+ .card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"q s" "b o" "f o";column-gap:1rem;padding:.8rem}
+ .q{grid-area:q}.big{grid-area:b}.slots{grid-area:s}.opts{grid-area:o}.fb{grid-area:f}
+ .fb svg{display:none}.opts{grid-auto-rows:minmax(3.2rem,1fr)}.slot{min-height:3.6rem}
+ .res>svg{display:none}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -215,15 +252,20 @@ const G=[
 
 /* screens */
 const starRow=(n,max=3)=>'<span class="st">'+[...Array(max)].map((_,i)=>`<svg viewBox="0 0 24 24"><use href="#star" fill="${i<n?'#ffc93c':'#e3ebf3'}"/></svg>`).join('')+'</span>';
-const head=`<div class="top"><img src="logo.png" alt="Logo PAUD KB TAUD SaQu Zidna Ilma"><div>PAUD KB<b>TAUD SaQu Zidna Ilma</b></div><button class="pill" id="vo" aria-pressed="true"><svg viewBox="0 0 24 24"><use href="#spk"/></svg><span>Suara</span></button></div>`;
-const bindVoice=()=>{const b=document.getElementById('vo');if(!b)return;const r=()=>{b.setAttribute('aria-pressed',voice);b.querySelector('span').textContent=voice?'Suara nyala':'Suara mati';b.style.opacity=voice?1:.6};r();b.onclick=()=>{voice=!voice;if(!voice)try{speechSynthesis.cancel()}catch(e){};r()}};
+const head=`<div class="top"><img src="logo.png" alt="Logo PAUD KB TAUD SaQu Zidna Ilma"><div>PAUD KB<b>TAUD SaQu Zidna Ilma</b></div><button class="pill" id="fs" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Layar penuh</span></button><button class="pill" id="vo" aria-pressed="true"><svg viewBox="0 0 24 24"><use href="#spk"/></svg><span>Suara</span></button></div>`;
+const de=document.documentElement,fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),fsOk=!!(de.requestFullscreen||de.webkitRequestFullscreen);
+const bindFs=()=>{const b=document.getElementById('fs');if(!b)return;if(!fsOk){b.remove();return}const r=()=>{b.setAttribute('aria-pressed',fsOn());b.querySelector('span').textContent=fsOn()?'Keluar layar penuh':'Layar penuh'};r();
+ b.onclick=()=>{try{const p=fsOn()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(de.requestFullscreen||de.webkitRequestFullscreen).call(de);if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
+document.addEventListener('fullscreenchange',bindFs);document.addEventListener('webkitfullscreenchange',bindFs);
+const bindVoice=()=>{bindFs();const b=document.getElementById('vo');if(!b)return;const r=()=>{b.setAttribute('aria-pressed',voice);b.querySelector('span').textContent=voice?'Suara nyala':'Suara mati';b.style.opacity=voice?1:.6};r();b.onclick=()=>{voice=!voice;if(!voice)try{speechSynthesis.cancel()}catch(e){};r()}};
 
 function home(){
  const total=G.reduce((s,g)=>s+(stars[g.id]||0),0),done=G.every(g=>stars[g.id]);
- app.innerHTML=head+`<div class="hero"><div class="tx"><h1>Petualangan Anak Shalih</h1><p>Game liburan Kelompok B. Pilih permainan, jawab soalnya, dan kumpulkan bintang!</p><p style="margin-top:12px;font-size:22px;color:var(--y)">${starRow(Math.min(3,Math.ceil(total/8)))} ${total} / ${G.length*3} bintang</p></div><svg viewBox="0 0 360 230" aria-label="Anak laki-laki berpeci dan anak perempuan berhijab di depan masjid"><circle cx="310" cy="40" r="24" fill="#ffc93c"/><path d="M0 200Q180 160 360 196V230H0Z" fill="#7cc26a"/><use href="#masjid" x="100" y="50" width="170" height="136"/><use href="#boy" x="30" y="92" width="82" height="138"/><use href="#girl" x="262" y="92" width="82" height="138"/></svg></div>
- <div class="tiles">${G.map(g=>`<button class="tile" data-g="${g.id}">${g.ic.replace('<svg','<svg class="ic"')}<b>${g.t}</b><small>${g.s}</small>${starRow(stars[g.id]||0)}</button>`).join('')}</div>
+ app.className='wrap homew';
+ app.innerHTML=head+`<div class="home"><div class="left"><div class="hero"><div class="tx"><h1>Petualangan Anak Shalih</h1><p>Game liburan Kelompok B. Pilih permainan, jawab soalnya, dan kumpulkan bintang!</p><p class="sc">${starRow(Math.min(3,Math.ceil(total/8)))} ${total} / ${G.length*3} bintang</p></div><svg viewBox="0 0 360 230" aria-label="Anak laki-laki berpeci dan anak perempuan berhijab di depan masjid"><circle cx="310" cy="40" r="24" fill="#ffc93c"/><path d="M0 200Q180 160 360 196V230H0Z" fill="#7cc26a"/><use href="#masjid" x="100" y="50" width="170" height="136"/><use href="#boy" x="30" y="92" width="82" height="138"/><use href="#girl" x="262" y="92" width="82" height="138"/></svg></div>
  <div class="cert ${done?'':'lock'}"><svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="30" fill="${done?'#f08a1c':'#ffffff33'}" stroke="#33261d" stroke-width="2"/><path d="M34 70L26 96L40 88L50 98L52 72M66 70L74 96L60 88L50 98" fill="${done?'#1565a8':'#ffffff33'}" stroke="#33261d" stroke-width="2"/><use href="#star" x="34" y="26" width="32" height="32" fill="${done?'#ffc93c':'#ffffff55'}"/></svg><div><h2>${done?'Piagam Juara sudah terbuka!':'Piagam Juara'}</h2><p>${done?'Masya Allah, semua permainan sudah selesai.':'Selesaikan kedelapan permainan untuk membuka piagam.'}</p>${done?'<button class="btn alt" id="pc" style="margin-top:10px">Lihat piagam</button>':''}</div></div>
- <p class="note">Bintang tersimpan di perangkat ini. Ayah/Bunda dapat menemani ananda dan menekan tombol suara untuk mendengar soal.</p>`;
+ <p class="note">Bintang tersimpan di perangkat ini. Ayah/Bunda dapat menemani ananda dan menekan tombol suara untuk mendengar soal.</p></div>
+ <div class="tiles">${G.map(g=>`<button class="tile" data-g="${g.id}">${g.ic.replace('<svg','<svg class="ic"')}<b>${g.t}</b><small>${g.s}</small>${starRow(stars[g.id]||0)}</button>`).join('')}</div></div>`;
  bindVoice();
  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>play(G.find(g=>g.id==b.dataset.g)));
  const pc=document.getElementById('pc');if(pc)pc.onclick=cert;
@@ -233,7 +275,7 @@ function home(){
 function play(g){
  const R=g.r();let i=0,miss=0,boyTurn=true;
  const draw=()=>{
-  const r=R[i];boyTurn=!boyTurn;
+  const r=R[i];boyTurn=!boyTurn;app.className="wrap full";
   app.innerHTML=head+`<div class="bar"><button class="back" id="bk" aria-label="Kembali ke menu"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20" fill="none" stroke="#0d4f8a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>${g.t}</h2><div class="dots">${R.map((_,j)=>`<i class="${j<i?'on':j==i?'now':''}"></i>`).join('')}</div></div>
   <div class="card"><div class="q"><p>${esc(r.q)}</p><button class="spk" id="sp" aria-label="Bacakan soal"><svg viewBox="0 0 24 24"><use href="#spk"/></svg></button></div>
   ${r.big?`<div class="big">${r.big}</div>`:''}
@@ -263,7 +305,7 @@ function play(g){
   say(r.q);scrollTo(0,0);
  };
  const finish=()=>{
-  const s=miss<=1?3:miss<=4?2:1;stars[g.id]=Math.max(stars[g.id]||0,s);save();win();
+  app.className="wrap full";const s=miss<=1?3:miss<=4?2:1;stars[g.id]=Math.max(stars[g.id]||0,s);save();win();
   const t=s==3?'Masya Allah, sempurna!':s==2?'Hebat, hampir sempurna!':'Bagus, terus berlatih, ya!';say(t);
   app.innerHTML=head+`<div class="res"><div class="ar">بَارَكَ اللّٰهُ فِيْكَ</div><h2>${t}</h2>${starRow(s)}<p style="margin:0;font-weight:700">${g.t}: ${R.length} soal selesai${miss?`, ${miss} kali mencoba lagi`:' tanpa salah'}.</p><svg viewBox="0 0 230 140" style="width:min(70%,260px)"><use href="#boy" x="20" y="0" width="90" height="140"/><use href="#girl" x="120" y="0" width="90" height="140"/></svg><div class="btns"><button class="btn" id="ag">Main lagi</button><button class="btn alt" id="hm">Pilih permainan lain</button></div></div>`;
   bindVoice();document.getElementById('ag').onclick=()=>play(g);document.getElementById('hm').onclick=home;scrollTo(0,0);
@@ -272,6 +314,7 @@ function play(g){
 }
 
 function cert(){
+ app.className="wrap full";
  app.innerHTML=head+`<div class="res" style="border:10px solid var(--o)"><img src="logo.png" alt="Logo PAUD KB TAUD SaQu Zidna Ilma" style="width:90px;border-radius:16px"><div class="ar">بَارَكَ اللّٰهُ فِيْكَ</div><h2>Piagam Juara Liburan</h2><p style="margin:0;font-weight:800;color:var(--o);font-size:20px">Anak Shalih & Shalihah · Kelompok B</p><label for="nm" style="font-weight:700">Tulis namamu:</label><input id="nm" maxlength="40" autocomplete="off"><div id="nmv" style="font:800 30px 'Baloo 2';color:var(--bd);min-height:40px"></div><p style="margin:0;max-width:520px">telah menyelesaikan kedelapan permainan Petualangan Anak Shalih: rukun Islam, rukun iman, wudhu, kisah nabi, Asmaul Husna, sikap shalih, huruf berharakat, dan urutan surat.</p>${starRow(3)}<p style="margin:0;font-weight:700">PAUD KB TAUD SaQu Zidna Ilma</p><button class="btn alt" id="hm">Kembali ke menu</button></div>`;
  bindVoice();
  const nm=document.getElementById('nm'),v=document.getElementById('nmv');nm.value=name;v.textContent=name;
